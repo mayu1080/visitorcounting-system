@@ -1,4 +1,15 @@
 import { useEffect, useMemo, useState } from 'react'
+import {
+  type Answers,
+  formatAnswerForDisplay,
+  hasAnswerForQuestion,
+  isMultipleQuestion,
+  isOptionSelected,
+  multipleSelectionHint,
+  multipleSelectionStatus,
+  setSingleAnswer,
+  toggleMultipleAnswer,
+} from '../surveyAnswers'
 import { AppTitle } from '../surveys/AppTitle'
 import type { SurveyConfig } from '../surveys/types'
 import { surveyThemeToCssProperties } from '../surveyTheme'
@@ -13,7 +24,7 @@ type Props = {
 export function SurveyPreview({ config }: Props) {
   const [screen, setScreen] = useState<Screen>('question')
   const [currentIndex, setCurrentIndex] = useState(0)
-  const [answers, setAnswers] = useState<Record<string, string>>({})
+  const [answers, setAnswers] = useState<Answers>({})
 
   const { questions, theme } = config
 
@@ -24,8 +35,10 @@ export function SurveyPreview({ config }: Props) {
   const question = questions[currentIndex] ?? questions[0]
   const isFirst = currentIndex === 0
   const isLast = currentIndex >= questions.length - 1
-  const hasAnswer = Boolean(question && answers[question.id])
+  const hasAnswer = question ? hasAnswerForQuestion(question, answers) : false
   const themeStyle = useMemo(() => surveyThemeToCssProperties(theme), [theme])
+  const selectionHint = question ? multipleSelectionHint(question) : null
+  const selectionStatus = question ? multipleSelectionStatus(question, answers) : null
 
   function reset() {
     setScreen('question')
@@ -35,6 +48,14 @@ export function SurveyPreview({ config }: Props) {
 
   if (!question) {
     return <p className="config-editor-muted">質問を1件以上追加してください</p>
+  }
+
+  function handleAnswer(option: string) {
+    setAnswers((current) =>
+      isMultipleQuestion(question)
+        ? toggleMultipleAnswer(current, question, option)
+        : setSingleAnswer(current, question.id, option),
+    )
   }
 
   return (
@@ -53,13 +74,15 @@ export function SurveyPreview({ config }: Props) {
               {config.progressPrefix} {currentIndex + 1} / {questions.length}
             </p>
             <h2 className="question">{question.text}</h2>
+            {selectionHint && <p className="question-hint">{selectionHint}</p>}
+            {selectionStatus && <p className="selection-status">{selectionStatus}</p>}
             <div className="options">
               {question.options.map((opt) => (
                 <button
                   key={opt}
                   type="button"
-                  className={`option ${answers[question.id] === opt ? 'selected' : ''}`}
-                  onClick={() => setAnswers((a) => ({ ...a, [question.id]: opt }))}
+                  className={`option ${isOptionSelected(question, answers, opt) ? 'selected' : ''}`}
+                  onClick={() => handleAnswer(opt)}
                 >
                   {opt}
                 </button>
@@ -96,7 +119,7 @@ export function SurveyPreview({ config }: Props) {
               {questions.map((q) => (
                 <li key={q.id} className="review-item">
                   <span className="review-question">{q.shortTitle ?? q.text}</span>
-                  <span className="review-answer">{answers[q.id] ?? ''}</span>
+                  <span className="review-answer">{formatAnswerForDisplay(answers[q.id])}</span>
                 </li>
               ))}
             </ul>

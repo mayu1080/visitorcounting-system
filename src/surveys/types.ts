@@ -1,8 +1,14 @@
+export type QuestionSelectionMode = 'single' | 'multiple'
+
 export type Question = {
   id: string
   text: string
   shortTitle?: string
   options: string[]
+  /** 未指定時は single（名取 v1 互換） */
+  selectionMode?: QuestionSelectionMode
+  /** multiple のときのみ。未指定なら上限なし */
+  maxSelections?: number
 }
 
 /** 未指定時は CSS / surveyTheme で既存デフォルト（計算式）を使う */

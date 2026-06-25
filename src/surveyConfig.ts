@@ -1,9 +1,11 @@
 import { defaultSurvey } from './surveys/default'
+import { ibarakiVanilladomeSurvey } from './surveys/ibarakiVanilladome'
 import { natoriParkSurvey } from './surveys/natoriPark'
 
 const surveyConfigs = {
   default: defaultSurvey,
   'natori-park': natoriParkSurvey,
+  'ibaraki-vanilladome': ibarakiVanilladomeSurvey,
 } as const
 
 type SurveyConfigName = keyof typeof surveyConfigs

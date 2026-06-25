@@ -131,6 +131,18 @@ body {
   font-size: var(--font-question);
   line-height: 1.4;
   margin: 0;
+  white-space: pre-line;
+}
+
+.question-hint,
+.selection-status {
+  font-size: var(--font-progress);
+  color: var(--color-muted);
+  margin: 0;
+}
+
+.selection-status {
+  color: var(--color-accent);
 }
 
 .progress {

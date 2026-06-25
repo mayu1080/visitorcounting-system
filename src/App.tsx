@@ -1,11 +1,21 @@
 import { useEffect, useState } from 'react'
 import { supabase } from './supabase'
+import {
+  type Answers,
+  formatAnswerForDisplay,
+  hasAnswerForQuestion,
+  isMultipleQuestion,
+  isOptionSelected,
+  multipleSelectionHint,
+  multipleSelectionStatus,
+  setSingleAnswer,
+  toggleMultipleAnswer,
+} from './surveyAnswers'
 import { surveyConfig, surveyConfigKey } from './surveyConfig'
 import { AppTitle } from './surveys/AppTitle'
 import { useSurveyThemeOnDocument } from './surveyTheme'
 
 type Screen = 'question' | 'confirm' | 'thanks'
-type Answers = Record<string, string>
 
 const THANKS_TIMEOUT_MS = 3000
 
@@ -20,8 +30,10 @@ export default function App() {
   const question = questions[currentQuestionIndex]
   const isFirstQuestion = currentQuestionIndex === 0
   const isLastQuestion = currentQuestionIndex === questions.length - 1
-  const hasAnsweredCurrent = Boolean(answers[question.id])
+  const hasAnsweredCurrent = hasAnswerForQuestion(question, answers)
   const themeStyle = useSurveyThemeOnDocument(theme)
+  const selectionHint = multipleSelectionHint(question)
+  const selectionStatus = multipleSelectionStatus(question, answers)
 
   useEffect(() => {
     if (screen !== 'thanks') return
@@ -37,10 +49,14 @@ export default function App() {
     setSubmitting(false)
   }
 
-  function handleAnswer(value: string) {
+  function handleAnswer(option: string) {
     if (submitting) return
     setError(null)
-    setAnswers((current) => ({ ...current, [question.id]: value }))
+    setAnswers((current) =>
+      isMultipleQuestion(question)
+        ? toggleMultipleAnswer(current, question, option)
+        : setSingleAnswer(current, question.id, option),
+    )
   }
 
   function handleBack() {
@@ -112,11 +128,13 @@ export default function App() {
               {surveyConfig.progressPrefix} {currentQuestionIndex + 1} / {questions.length}
             </p>
             <h2 className="question">{question.text}</h2>
+            {selectionHint && <p className="question-hint">{selectionHint}</p>}
+            {selectionStatus && <p className="selection-status">{selectionStatus}</p>}
             <div className="options">
               {question.options.map((opt) => (
                 <button
                   key={opt}
-                  className={`option ${answers[question.id] === opt ? 'selected' : ''}`}
+                  className={`option ${isOptionSelected(question, answers, opt) ? 'selected' : ''}`}
                   onClick={() => handleAnswer(opt)}
                   disabled={submitting}
                 >
@@ -151,7 +169,7 @@ export default function App() {
               {questions.map((q) => (
                 <li key={q.id} className="review-item">
                   <span className="review-question">{q.shortTitle ?? q.text}</span>
-                  <span className="review-answer">{answers[q.id] ?? ''}</span>
+                  <span className="review-answer">{formatAnswerForDisplay(answers[q.id])}</span>
                 </li>
               ))}
             </ul>

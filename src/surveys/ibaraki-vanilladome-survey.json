@@ -1,0 +1,130 @@
+{
+  "_readme": "survey を SurveyConfig として src/surveys/*.ts にコピーして利用。Edge Function の SURVEY_REGISTRY も手動で合わせること。",
+  "meta": {
+    "environment": "production"
+  },
+  "survey": {
+    "eventId": "ibaraki-vanilladome",
+    "surveyVersion": "v1.0.0_2026-06-25",
+    "appTitle": "ライトアップ・ライトショー アンケート",
+    "appTitleLead": "ライトアップ・ライトショー",
+    "progressPrefix": "質問",
+    "backButton": "戻る",
+    "nextButton": "次に進む",
+    "confirmTitle": "この回答でよろしいですか？",
+    "confirmSubmitButton": "送信する",
+    "confirmResetButton": "回答をやり直す",
+    "thanksTitle": "ご回答ありがとうございました。",
+    "thanksNote": "このページは自動的に更新されます。",
+    "submitError": "送信に失敗しました。もう一度お試しください。",
+    "theme": {
+      "backgroundColor": "#0f1115",
+      "textColor": "#f5f5f7",
+      "accentColor": "#ffc857",
+      "buttonStyle": "rounded",
+      "fontScale": 1,
+      "titleFontSize": "32",
+      "questionFontSize": "26",
+      "optionFontSize": "24",
+      "buttonFontSize": "26",
+      "optionButtonHeight": 20,
+      "actionButtonHeight": 20,
+      "buttonBorderRadius": "6",
+      "buttonPaddingX": 20,
+      "buttonPaddingY": 20
+    },
+    "questions": [
+      {
+        "id": "q1",
+        "text": "今回のライトアップ・ライトショー全体の満足度を教えてください",
+        "shortTitle": "Q1. 全体の満足度",
+        "options": [
+          "とても満足",
+          "満足",
+          "どちらともいえない",
+          "やや不満",
+          "不満"
+        ]
+      },
+      {
+        "id": "q2",
+        "text": "特に良かったと感じたものは何ですか？",
+        "shortTitle": "Q2. 良かった点",
+        "selectionMode": "multiple",
+        "options": [
+          "植物のライトアップがきれいだった",
+          "ライトショーの音楽や光の演出",
+          "夜の植物園ならではの雰囲気",
+          "子どもが楽しんでいたこと",
+          "写真・動画を撮りたくなる場所があったこと",
+          "園内を歩きながら楽しめたこと",
+          "非日常感・特別感があったこと"
+        ]
+      },
+      {
+        "id": "q3",
+        "text": "もっと良くなると感じた点はありますか？",
+        "shortTitle": "Q3. 改善してほしい点",
+        "selectionMode": "multiple",
+        "options": [
+          "ライトアップされている植物をもっと増やしてほしい",
+          "ライトショーの回数や時間を増やしてほしい",
+          "音楽や演出にもっと迫力がほしい",
+          "園内の順路や案内表示をわかりやすくしてほしい",
+          "写真を撮れるスポットを増やしてほしい",
+          "子どもが参加できる体験要素がほしい",
+          "休憩できる場所がもっとあるとよい",
+          "夜間の安全面・足元の明るさを改善してほしい"
+        ]
+      },
+      {
+        "id": "q4",
+        "text": "どのような雰囲気の企画があると、より参加したいと思いますか？",
+        "shortTitle": "Q4. 参加したい雰囲気",
+        "options": [
+          "幻想的・ロマンチックな雰囲気",
+          "子どもがワクワクする冒険感のある雰囲気",
+          "学びや発見がある雰囲気",
+          "写真映えする華やかな雰囲気",
+          "音楽フェスのようなにぎやかな雰囲気",
+          "静かにゆっくり楽しめる雰囲気"
+        ]
+      },
+      {
+        "id": "q5",
+        "text": "今後、追加であったら嬉しい企画はどれですか？",
+        "shortTitle": "Q5. 追加企画",
+        "selectionMode": "multiple",
+        "maxSelections": 3,
+        "options": [
+          "光るスタンプラリー・ナイトラリー",
+          "子ども向けの探検マップやミッション企画",
+          "植物や生き物について学べるクイズ企画",
+          "親子で撮影できるフォトスポット",
+          "シャボン玉・ミスト・香りなどを使った幻想的な演出",
+          "音楽に合わせたライトショーの追加演出",
+          "期間限定のフード・ドリンク販売",
+          "ワークショップ・工作体験",
+          "キャラクターや物語性のある演出",
+          "プロジェクションマッピング"
+        ]
+      },
+      {
+        "id": "q6",
+        "text": "滞在中に不便・不安に感じたことはありましたか？",
+        "shortTitle": "Q6. 不便・不安",
+        "selectionMode": "multiple",
+        "options": [
+          "足元が暗くて歩きづらかった",
+          "順路がわかりにくかった",
+          "混雑していて見づらかった",
+          "子どもが飽きてしまった",
+          "ベビーカーで移動しづらかった",
+          "休憩場所が少なかった",
+          "トイレや売店の場所がわかりにくかった",
+          "音が大きい／小さいと感じた"
+        ]
+      }
+    ]
+  }
+}
